@@ -1,4 +1,3 @@
-
 workflows:
   android-debug:
     name: Build Android Debug APK
