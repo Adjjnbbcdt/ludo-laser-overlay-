@@ -19,9 +19,6 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Check project files & gradle.properties
         run: |
           ls -la
@@ -30,6 +27,8 @@ jobs:
       - name: Build Debug APK
         run: |
           set -e
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
           export ORG_GRADLE_PROJECT_ANDROID_USE_ANDROIDX=true
           export ORG_GRADLE_PROJECT_ANDROID_NON_FINAL_RES_IDS=false
           if [ -f ./gradlew ]; then
