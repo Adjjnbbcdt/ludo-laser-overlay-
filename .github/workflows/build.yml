@@ -19,16 +19,24 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Check project files & gradle.properties
+        run: |
+          ls -la
+          cat gradle.properties || true
 
       - name: Build Debug APK
         run: |
+          set -e
+          export ORG_GRADLE_PROJECT_ANDROID_USE_ANDROIDX=true
+          export ORG_GRADLE_PROJECT_ANDROID_NON_FINAL_RES_IDS=false
           if [ -f ./gradlew ]; then
             chmod +x ./gradlew
-            ./gradlew assembleDebug -Pandroid.useAndroidX=true -Pandroid.nonFinalResIds=false --no-daemon
+            ./gradlew assembleDebug -Pandroid.useAndroidX=true -Pandroid.nonFinalResIds=false --no-daemon --stacktrace
           else
-            gradle assembleDebug -Pandroid.useAndroidX=true -Pandroid.nonFinalResIds=false --no-daemon
+            gradle assembleDebug -Pandroid.useAndroidX=true -Pandroid.nonFinalResIds=false --no-daemon --stacktrace
           fi
 
       - name: Upload APK
