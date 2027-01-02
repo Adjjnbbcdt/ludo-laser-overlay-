@@ -1,14 +1,15 @@
 workflows:
   android-debug:
-    name: Build Android Debug APK
+    name: Android Debug APK
     max_build_duration: 60
+    environment:
+      vars:
+        GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+      java: 17
     scripts:
-      - name: Setup Gradle Wrapper & Build APK
-        script: |
-          if [ ! -f "./gradlew" ]; then
-            gradle wrapper --gradle-version 8.7 --distribution-type bin
-          fi
-          chmod +x ./gradlew
-          ./gradlew assembleDebug --stacktrace
+      - name: Grant gradlew permission
+        script: chmod +x gradlew
+      - name: Build debug APK
+        script: ./gradlew assembleDebug -Pandroid.useAndroidX=true -Pandroid.nonFinalResIds=false --stacktrace
     artifacts:
       - app/build/outputs/**/*.apk
